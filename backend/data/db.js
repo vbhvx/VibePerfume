@@ -1,4 +1,5 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { brands, fragranceFamilies, noteGlossary, products, reviews, coupons, sampleOrders } from './seedData.js';
@@ -12,6 +13,16 @@ function isTestMode() {
 function getDbFile() {
   if (isTestMode()) {
     return path.join(__dirname, 'store.test.json');
+  }
+  if (process.env.VERCEL) {
+    // Serverless filesystem is read-only except /tmp: keep a per-instance copy seeded from the bundled store.
+    const tmpFile = path.join(os.tmpdir(), 'vibe-store.json');
+    if (!fs.existsSync(tmpFile)) {
+      try {
+        fs.copyFileSync(path.join(__dirname, 'store.json'), tmpFile);
+      } catch {}
+    }
+    return tmpFile;
   }
   return path.join(__dirname, 'store.json');
 }

@@ -6,3 +6,8 @@ dist/
 build/
 .DS_Store
 *.log
+.vercel
+.env*
+
+# taste-skill workspace
+.taste-skill/
