@@ -26,7 +26,7 @@
 <style>
 :root {
   --p-bg: #edccbe; --p-surface: #e8c2b2; --p-ink: #351a2b; --p-muted: #6c4857;
-  --p-accent: #351a2b; --p-accent-ink: #edccbe; --p-action: #351a2b; --p-action-ink: #edccbe;
+  --p-accent: #8f2640; --p-accent-ink: #fff6f1; --p-action: #8f2640; --p-action-ink: #fff6f1;
   --p-inv-bg: #351a2b; --p-inv-surface: #402534; --p-inv-ink: #edccbe; --p-inv-muted: #b2938f;
   --p-inv-accent: #edccbe; --p-inv-accent-ink: #351a2b; --p-inv-action: #edccbe; --p-inv-action-ink: #351a2b;
   --font-display: "Fraunces", Georgia, serif;
@@ -179,6 +179,18 @@
   #faq.bg-band { --g-screen: 100svh; display: block; padding-top: var(--padt); padding-bottom: calc(var(--padb) + var(--bar)) !important; }
   .close__word { line-height: 1; overflow: visible; font-family: var(--font-display); }
 </style>
+<style id="tone-60-30-10">
+/* 60-30-10: the ground (--bg) holds ~60%, ink, surface and the dark band ~30%, the accent ~10%:
+   one headline phrase, the buttons, links, one full accent band and the closing word. */
+.hl { color: var(--p-accent); }
+.footer--dark .hl, .ground-inverse .hl { color: color-mix(in oklab, var(--p-accent) 58%, #fff); background: none; }
+.link { color: var(--p-accent); }
+.ground-brand .link { color: var(--ink); }
+.footer--dark .close__word { color: color-mix(in oklab, var(--p-accent) 58%, #fff); }
+.ground-brand .btn--primary { box-shadow: none; }
+.close__word { font-size: clamp(44px, 7.2vw, 112px); line-height: 1; white-space: normal; overflow-wrap: anywhere; }
+.footer--dark .link, .ground-inverse .link { color: var(--ink); }
+</style>
 </head>
 <body>
 <!-- type: product
@@ -209,7 +221,7 @@
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-6">
           <p class="hero-notice"><b>25%</b> perfume oil concentration · 8 artisanal formulations</p>
-          <h1 id="hero-h">Fragrance discovery guided by olfactory notes</h1>
+          <h1 id="hero-h">Fragrance discovery guided by <span class="hl">olfactory notes</span></h1>
           <p class="hero__lead">Vibe Perfume formulates pure extraits de parfum. A diagnostic questionnaire decodes your olfactory preferences into matching artisanal bottles with transparent note pyramids.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/quiz">Start scent quiz<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -273,7 +285,7 @@
     </div>
   </section>
 
-  <section class="section" id="statement" aria-labelledby="statement-h">
+  <section class="section ground-brand" id="statement" aria-labelledby="statement-h">
     <div class="wrap statement-box">
       <div class="statement-row">
         <h2 id="statement-h" class="mo-lt__type">Every note pyramid disclosed down to the milliliter</h2>
@@ -387,7 +399,7 @@
         </div>
         <div class="span-4">
           <p class="t-label">Atelier</p>
-          <p class="footer__contact">Vibe Perfume Atelier, Perfumery District<br>atelier@vibeperfume.example</p>
+          <p class="footer__contact"><a class="link" href="/quiz">Take the scent quiz</a></p>
         </div>
       </div>
     </div>
@@ -402,7 +414,7 @@
   <a class="btn btn--secondary" href="/sample-set">Samples</a>
 </nav>
 
-<script src="/assets/motion/motion.js"></script>
-<script src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/system.js"></script>
 </body>
 </html>
